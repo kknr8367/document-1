@@ -1,0 +1,438 @@
+import React, { useState, useEffect } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  StyleSheet,
+  ActivityIndicator,
+  Alert,
+  Linking,
+  Platform,
+} from 'react-native';
+import * as WebBrowser from 'expo-web-browser';
+import { productsAPI, ordersAPI, paymentAPI, userAPI } from '../services/api';
+
+export default function CourseDetailScreen({ route, navigation }) {
+  const { moduleId, moduleName } = route.params;
+  const [products, setProducts] = useState([]);
+  const [documents, setDocuments] = useState([]);
+  const [videos, setVideos] = useState([]);
+  const [purchases, setPurchases] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState('documents'); // 'documents' or 'videos'
+
+  useEffect(() => {
+    loadCourseContent();
+    loadUserPurchases();
+  }, []);
+
+  const loadCourseContent = async () => {
+    try {
+      console.log('Loading products for module:', moduleId);
+      const response = await productsAPI.getByModule(moduleId);
+      const allProducts = response.data.data || [];
+      
+      // Separate documents and videos based on file_type or content_type
+      const docs = allProducts.filter(p => 
+        !p.file_type || p.file_type === 'application/pdf' || p.content_type === 'document'
+      );
+      const vids = allProducts.filter(p => 
+        p.file_type?.includes('video') || p.content_type === 'video'
+      );
+      
+      setProducts(allProducts);
+      setDocuments(docs);
+      setVideos(vids);
+      console.log('Documents:', docs.length, 'Videos:', vids.length);
+    } catch (error) {
+      console.error('Load course content error:', error);
+      if (Platform.OS === 'web') {
+        alert('Failed to load course content');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loadUserPurchases = async () => {
+    try {
+      const response = await userAPI.getPurchases();
+      setPurchases(response.data.data || []);
+    } catch (error) {
+      console.error('Load purchases error:', error);
+    }
+  };
+
+  const isPurchased = (productId) => {
+    return purchases.some(p => p.product_id === productId);
+  };
+
+  const handlePreview = (product) => {
+    if (product.sample_url) {
+      Linking.openURL(product.sample_url);
+    } else {
+      if (Platform.OS === 'web') {
+        alert('Preview not available for this item');
+      } else {
+        Alert.alert('Preview', 'Preview not available for this item');
+      }
+    }
+  };
+
+  const handleViewVideo = (product) => {
+    if (product.file_url) {
+      // Open video in browser/external player - cannot download
+      Linking.openURL(product.file_url);
+    } else {
+      if (Platform.OS === 'web') {
+        alert('Video not available');
+      } else {
+        Alert.alert('Video', 'Video not available');
+      }
+    }
+  };
+
+  const handlePurchase = (product) => {
+    navigation.navigate('ProductDetail', { 
+      productId: product.id,
+      productTitle: product.title 
+    });
+  };
+
+  const handleDownload = (product) => {
+    if (product.file_url) {
+      Linking.openURL(product.file_url);
+    }
+  };
+
+  if (loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#667eea" />
+        <Text style={styles.loadingText}>Loading course materials...</Text>
+      </View>
+    );
+  }
+
+  const renderDocumentItem = (item) => {
+    const purchased = isPurchased(item.id);
+    
+    return (
+      <View key={item.id} style={styles.materialCard}>
+        <View style={styles.materialHeader}>
+          <View style={styles.materialIcon}>
+            <Text style={styles.materialEmoji}>📄</Text>
+          </View>
+          <View style={styles.materialInfo}>
+            <Text style={styles.materialTitle}>{item.title}</Text>
+            <Text style={styles.materialDescription} numberOfLines={2}>
+              {item.description || 'Study material PDF document'}
+            </Text>
+          </View>
+        </View>
+        
+        <View style={styles.materialFooter}>
+          <Text style={styles.materialPrice}>₹{item.price}</Text>
+          <View style={styles.materialActions}>
+            {item.sample_url && (
+              <TouchableOpacity 
+                style={styles.previewButton}
+                onPress={() => handlePreview(item)}
+              >
+                <Text style={styles.previewButtonText}>Preview</Text>
+              </TouchableOpacity>
+            )}
+            {purchased ? (
+              <TouchableOpacity 
+                style={styles.downloadButton}
+                onPress={() => handleDownload(item)}
+              >
+                <Text style={styles.downloadButtonText}>Download</Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity 
+                style={styles.buyButton}
+                onPress={() => handlePurchase(item)}
+              >
+                <Text style={styles.buyButtonText}>Buy Now</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+        </View>
+      </View>
+    );
+  };
+
+  const renderVideoItem = (item) => {
+    return (
+      <View key={item.id} style={styles.materialCard}>
+        <View style={styles.materialHeader}>
+          <View style={[styles.materialIcon, { backgroundColor: '#fee2e2' }]}>
+            <Text style={styles.materialEmoji}>🎥</Text>
+          </View>
+          <View style={styles.materialInfo}>
+            <Text style={styles.materialTitle}>{item.title}</Text>
+            <Text style={styles.materialDescription} numberOfLines={2}>
+              {item.description || 'Educational video content'}
+            </Text>
+            <Text style={styles.videoNote}>📌 Videos can be viewed but not downloaded</Text>
+          </View>
+        </View>
+        
+        <View style={styles.materialFooter}>
+          <Text style={styles.materialPrice}>Free</Text>
+          <TouchableOpacity 
+            style={styles.watchButton}
+            onPress={() => handleViewVideo(item)}
+          >
+            <Text style={styles.watchButtonText}>▶ Watch Now</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    );
+  };
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <TouchableOpacity 
+          style={styles.backButton}
+          onPress={() => navigation.goBack()}
+        >
+          <Text style={styles.backButtonText}>← Back</Text>
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>{moduleName}</Text>
+        <Text style={styles.headerSubtitle}>
+          {documents.length} Documents • {videos.length} Videos
+        </Text>
+      </View>
+
+      {/* Tab Navigation */}
+      <View style={styles.tabContainer}>
+        <TouchableOpacity
+          style={[styles.tab, activeTab === 'documents' && styles.tabActive]}
+          onPress={() => setActiveTab('documents')}
+        >
+          <Text style={[styles.tabText, activeTab === 'documents' && styles.tabTextActive]}>
+            📄 Documents ({documents.length})
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.tab, activeTab === 'videos' && styles.tabActive]}
+          onPress={() => setActiveTab('videos')}
+        >
+          <Text style={[styles.tabText, activeTab === 'videos' && styles.tabTextActive]}>
+            🎥 Videos ({videos.length})
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      <ScrollView style={styles.content}>
+        {activeTab === 'documents' ? (
+          documents.length > 0 ? (
+            documents.map(renderDocumentItem)
+          ) : (
+            <View style={styles.emptyContainer}>
+              <Text style={styles.emptyText}>No documents available</Text>
+            </View>
+          )
+        ) : (
+          videos.length > 0 ? (
+            videos.map(renderVideoItem)
+          ) : (
+            <View style={styles.emptyContainer}>
+              <Text style={styles.emptyText}>No videos available</Text>
+            </View>
+          )
+        )}
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f9fafb',
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#f9fafb',
+  },
+  loadingText: {
+    marginTop: 10,
+    color: '#6b7280',
+    fontSize: 14,
+  },
+  header: {
+    backgroundColor: '#667eea',
+    paddingTop: 60,
+    paddingBottom: 20,
+    paddingHorizontal: 20,
+  },
+  backButton: {
+    marginBottom: 10,
+  },
+  backButtonText: {
+    color: '#fff',
+    fontSize: 16,
+  },
+  headerTitle: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#fff',
+    marginBottom: 5,
+  },
+  headerSubtitle: {
+    fontSize: 14,
+    color: '#e0e7ff',
+  },
+  tabContainer: {
+    flexDirection: 'row',
+    backgroundColor: '#fff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#e5e7eb',
+  },
+  tab: {
+    flex: 1,
+    paddingVertical: 16,
+    alignItems: 'center',
+    borderBottomWidth: 3,
+    borderBottomColor: 'transparent',
+  },
+  tabActive: {
+    borderBottomColor: '#667eea',
+  },
+  tabText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#9ca3af',
+  },
+  tabTextActive: {
+    color: '#667eea',
+  },
+  content: {
+    flex: 1,
+    padding: 15,
+  },
+  materialCard: {
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 15,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  materialHeader: {
+    flexDirection: 'row',
+    marginBottom: 15,
+  },
+  materialIcon: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: '#e0e7ff',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
+  },
+  materialEmoji: {
+    fontSize: 24,
+  },
+  materialInfo: {
+    flex: 1,
+  },
+  materialTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#1f2937',
+    marginBottom: 4,
+  },
+  materialDescription: {
+    fontSize: 13,
+    color: '#6b7280',
+    lineHeight: 18,
+  },
+  videoNote: {
+    fontSize: 11,
+    color: '#ef4444',
+    marginTop: 4,
+  },
+  materialFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderTopColor: '#f3f4f6',
+    paddingTop: 12,
+  },
+  materialPrice: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#10b981',
+  },
+  materialActions: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  previewButton: {
+    backgroundColor: '#f3f4f6',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 8,
+  },
+  previewButtonText: {
+    color: '#667eea',
+    fontWeight: '600',
+    fontSize: 13,
+  },
+  buyButton: {
+    backgroundColor: '#667eea',
+    paddingHorizontal: 20,
+    paddingVertical: 8,
+    borderRadius: 8,
+  },
+  buyButtonText: {
+    color: '#fff',
+    fontWeight: '600',
+    fontSize: 13,
+  },
+  downloadButton: {
+    backgroundColor: '#10b981',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 8,
+  },
+  downloadButtonText: {
+    color: '#fff',
+    fontWeight: '600',
+    fontSize: 13,
+  },
+  watchButton: {
+    backgroundColor: '#ef4444',
+    paddingHorizontal: 20,
+    paddingVertical: 8,
+    borderRadius: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  watchButtonText: {
+    color: '#fff',
+    fontWeight: '600',
+    fontSize: 13,
+  },
+  emptyContainer: {
+    alignItems: 'center',
+    padding: 40,
+  },
+  emptyText: {
+    fontSize: 16,
+    color: '#9ca3af',
+  },
+});

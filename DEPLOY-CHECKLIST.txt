@@ -1,0 +1,163 @@
+╔══════════════════════════════════════════════════════════════════╗
+║  GARUDA EXAMS - DEPLOYMENT CHECKLIST                             ║
+╚══════════════════════════════════════════════════════════════════╝
+
+��� STEP-BY-STEP DEPLOYMENT PROCESS
+
+═══════════════════════════════════════════════════════════════════
+STEP 1: SETUP SUPABASE DATABASE (5 minutes)
+═══════════════════════════════════════════════════════════════════
+
+[ ] 1. Open https://app.supabase.com/
+[ ] 2. Select project or create new one
+[ ] 3. Click "SQL Editor" in sidebar
+[ ] 4. Click "New Query"
+[ ] 5. Open file: SUPABASE-SETUP.md
+[ ] 6. Copy the ENTIRE SQL script
+[ ] 7. Paste into Supabase SQL Editor
+[ ] 8. Click "RUN" button
+[ ] 9. Verify: Shows "5 modules" in result
+
+✅ Database is ready when you see 5 courses!
+
+═══════════════════════════════════════════════════════════════════
+STEP 2: INSTALL GOOGLE CLOUD SDK (10 minutes - ONE TIME)
+═══════════════════════════════════════════════════════════════════
+
+[ ] 1. Download from: https://cloud.google.com/sdk/docs/install
+[ ] 2. Run GoogleCloudSDKInstaller.exe
+[ ] 3. Follow installation wizard
+[ ] 4. Restart your terminal/command prompt
+[ ] 5. Test: Run "gcloud --version"
+
+✅ SDK installed when gcloud command works!
+
+═══════════════════════════════════════════════════════════════════
+STEP 3: AUTHENTICATE WITH GOOGLE CLOUD (2 minutes)
+═══════════════════════════════════════════════════════════════════
+
+Open Command Prompt and run:
+
+[ ] gcloud auth login
+[ ] (Browser will open - login with your Google account)
+[ ] gcloud config set project kamal-test-322704
+
+✅ Authenticated when you see "Updated property [core/project]"
+
+═══════════════════════════════════════════════════════════════════
+STEP 4: DEPLOY BACKEND TO CLOUD RUN (15 minutes)
+═══════════════════════════════════════════════════════════════════
+
+In Command Prompt:
+
+[ ] cd C:\Users\Kamal\Downloads\document-1
+[ ] deploy-windows.bat
+
+Wait for deployment (takes 10-15 minutes)...
+
+[ ] Copy the SERVICE URL from output
+    Example: https://pdf-platform-backend-XXXXX.run.app
+
+✅ Backend deployed when you see "Deployment Successful!"
+
+═══════════════════════════════════════════════════════════════════
+STEP 5: SET PRODUCTION SECRETS (5 minutes)
+═══════════════════════════════════════════════════════════════════
+
+Generate JWT Secret:
+[ ] node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+[ ] Copy the output
+
+Create and set secret:
+[ ] echo YOUR_GENERATED_SECRET | gcloud secrets create jwt-secret --data-file=-
+[ ] gcloud run services update pdf-platform-backend --region us-central1 --set-secrets JWT_SECRET=jwt-secret:latest
+
+✅ Secrets set when update completes!
+
+═══════════════════════════════════════════════════════════════════
+STEP 6: UPDATE FRONTEND CONFIGURATION (3 minutes)
+═══════════════════════════════════════════════════════════════════
+
+[ ] Open: mobile-app/src/services/api.js
+[ ] Replace API_URL with your backend URL
+    const API_URL = 'https://YOUR-BACKEND-URL/api';
+
+[ ] Open: admin-ui/index.html
+[ ] Find line ~1450 and replace:
+    const API_URL = 'https://YOUR-BACKEND-URL/api';
+
+✅ Frontend configured!
+
+═══════════════════════════════════════════════════════════════════
+STEP 7: TEST DEPLOYMENT (5 minutes)
+═══════════════════════════════════════════════════════════════════
+
+Test Backend:
+[ ] Open browser: https://YOUR-BACKEND-URL/api/modules
+[ ] Should see JSON with 5 courses
+
+Test Admin UI:
+[ ] Open: admin-ui/index.html in browser
+[ ] Login: admin@garudaexams.com / Admin@123
+[ ] Should see dashboard with 5 courses
+
+Test Mobile App:
+[ ] cd mobile-app
+[ ] npm start
+[ ] Press 'w' for web
+[ ] Should connect to backend
+
+✅ Everything works!
+
+═══════════════════════════════════════════════════════════════════
+OPTIONAL: SMS SETUP FOR OTP (5 minutes)
+═══════════════════════════════════════════════════════════════════
+
+[ ] Get MSG91 API key from: https://msg91.com/
+[ ] echo YOUR_MSG91_KEY | gcloud secrets create sms-api-key --data-file=-
+[ ] gcloud run services update pdf-platform-backend --region us-central1 --set-secrets SMS_API_KEY=sms-api-key:latest
+
+✅ OTP will work in production!
+
+═══════════════════════════════════════════════════════════════════
+��� DEPLOYMENT SUMMARY
+═══════════════════════════════════════════════════════════════════
+
+Total Time: ~45 minutes (first time)
+           ~20 minutes (subsequent deployments)
+
+Your URLs:
+- Backend: https://pdf-platform-backend-XXXXX.run.app
+- Admin UI: Open admin-ui/index.html
+- Mobile App: npm start in mobile-app folder
+
+═══════════════════════════════════════════════════════════════════
+��� TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════
+
+Problem: "gcloud: command not found"
+Solution: Install Google Cloud SDK and restart terminal
+
+Problem: "Permission denied"
+Solution: Run: gcloud auth login
+
+Problem: Backend returns 500 error
+Solution: Check logs: gcloud run services logs read pdf-platform-backend
+
+Problem: OTP not received
+Solution: Check Cloud Run logs for OTP code (dev mode)
+
+═══════════════════════════════════════════════════════════════════
+��� NEED HELP?
+═══════════════════════════════════════════════════════════════════
+
+1. Check DEPLOY-NOW.md for detailed instructions
+2. Check SUPABASE-SETUP.md for database issues
+3. View logs: gcloud run services logs read pdf-platform-backend
+
+═══════════════════════════════════════════════════════════════════
+✅ ALL DONE!
+═══════════════════════════════════════════════════════════════════
+
+Your GARUDA EXAMS platform is now live! ���
+

@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Admin Dashboard for GARUDA EXAMS - Exam Preparation Platform">
+    <meta name="theme-color" content="#667eea">
+    <title>Admin Dashboard - GARUDA EXAMS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5568d3;
+            --secondary: #764ba2;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --sidebar-width: 260px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f9fafb;
+            color: #374151;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 420px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-logo i {
+            font-size: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .login-logo h1 {
+            color: #1f2937;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .login-logo p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: #f9fafb;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            color: var(--danger);
+            background: #fee2e2;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-logo i {
+            font-size: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-logo h2 {
+            font-size: 18px;
+            color: #1f2937;
+            font-weight: 700;
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 20px;
+            color: #6b7280;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+
+        .menu-item:hover {
+            background: #f9fafb;
+            color: var(--primary);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(90deg, rgba(102, 126, 234, 0.1), transparent);
+            color: var(--primary);
+            border-left-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .menu-item i {
+            font-size: 18px;
+            width: 20px;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            border-top: 1px solid #e5e7eb;
+            background: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-details h4 {
+            font-size: 14px;
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .user-details p {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .btn-logout {
+            width: 100%;
+            padding: 10px;
+            background: #fee2e2;
+            color: var(--danger);
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-logout:hover {
+            background: #fecaca;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: white;
+            padding: 20px 30px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar h1 {
+            font-size: 24px;
+            color: #1f2937;
+            font-weight: 700;
+        }
+
+        .topbar-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .content-area {
+            padding: 30px;
+        }
+
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+        }
+
+        .category-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .category-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            background: var(--primary);
+            color: white;
+        }
+
+        .category-card:hover .category-count {
+            color: white;
+        }
+
+        .category-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .category-count {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-icon.primary {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            color: var(--primary);
+        }
+
+        .stat-icon.success {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .stat-icon.warning {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .stat-icon.info {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--info);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        /* Data Table */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 8px 35px 8px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 250px;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f9fafb;
+        }
+
+        th {
+            padding: 15px 20px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        tbody tr {
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f9fafb;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background: #dbeafe;
+            color: var(--info);
+        }
+
+        .btn-edit:hover {
+            background: var(--info);
+            color: white;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .btn-delete:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: #e5e7eb;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            min-height: 100px;
+            resize: vertical;
+            transition: all 0.3s;
+            background: #f9fafb;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: #f9fafb;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .file-upload {
+            border: 2px dashed #d1d5db;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f9fafb;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .file-upload i {
+            font-size: 48px;
+            color: #9ca3af;
+            margin-bottom: 15px;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .file-name {
+            margin-top: 10px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state i {
+            font-size: 80px;
+            color: #d1d5db;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            color: #6b7280;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #9ca3af;
+            margin-bottom: 20px;
+        }
+
+        /* Module Cards */
+        .module-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .module-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+        }
+
+        .module-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .module-header:hover {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        }
+
+        .module-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .module-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .module-details h3 {
+            margin: 0 0 5px 0;
+            font-size: 18px;
+            color: #1f2937;
+        }
+
+        .module-details p {
+            margin: 0;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .module-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .module-count {
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .module-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .module-header:hover .module-toggle {
+            background: var(--primary);
+            color: white;
+        }
+
+        .module-products {
+            display: none;
+            padding: 20px;
+            background: white;
+        }
+
+        .module-products.expanded {
+            display: block;
+        }
+
+        .product-item {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s ease;
+        }
+
+        .product-item:hover {
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+        }
+
+        .product-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .product-thumbnail {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ef4444;
+            font-size: 24px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .product-info h4 {
+            margin: 0 0 5px 0;
+            font-size: 15px;
+            color: #1f2937;
+        }
+
+        .product-info p {
+            margin: 0;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--success);
+            margin-right: 20px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .product-details-section {
+            margin-top: 10px;
+            padding: 15px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .product-details-section.visible {
+            display: block;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design for All Devices */
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --sidebar-width: 0;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+                z-index: 1000;
+            }
+
+            .sidebar.mobile-active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-container {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            table {
+                min-width: 600px;
+            }
+
+            .card-header {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+
+            .action-btns {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 10px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-card h3 {
+                font-size: 1.2em;
+            }
+
+            .stats-card h2 {
+                font-size: 1.5em;
+            }
+
+            .btn-primary, .btn-secondary {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>GARUDA EXAMS</h1>
+                <p>Admin Dashboard</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="admin@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn-primary" id="loginBtn">
+                    <span>Sign In</span>
+                </button>
+                <div id="loginError" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>GARUDA EXAMS</h2>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <a class="menu-item active" data-view="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a class="menu-item" data-view="products">
+                    <i class="fas fa-book"></i>
+                    <span>Products</span>
+                </a>
+                <a class="menu-item" data-view="orders">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                </a>
+                <a class="menu-item" data-view="users">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a class="menu-item" data-view="categories">
+                    <i class="fas fa-tags"></i>
+                    <span>Categories</span>
+                </a>
+                <a class="menu-item" data-view="activities">
+                    <i class="fas fa-history"></i>
+                    <span>Activity Log</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <h4 id="adminName">Admin</h4>
+                        <p id="adminEmail">admin@example.com</p>
+                    </div>
+                </div>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+                <div style="text-align: center; padding: 15px 10px; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 11px; color: rgba(255,255,255,0.6);">
+                    <i class="fas fa-code" style="margin-right: 5px;"></i>Developed by<br>
+                    <strong style="color: rgba(255,255,255,0.9); font-size: 12px;">Lumora Solutions</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboardView" class="view-section active">
+                <div class="topbar">
+                    <h1><i class="fas fa-home"></i> Dashboard Overview</h1>
+                </div>
+                <div class="content-area">
+                    <div class="stats-grid">
+                        <div class="stat-card" onclick="switchView('products')">
+                            <div class="stat-header">
+                                <div class="stat-icon primary">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value" id="totalProducts">0</div>
+                            <div class="stat-label">Total Products</div>
+                        </div>
+                        <div class="stat-card" onclick="switchView('orders')">
+                            <div class="stat-header">
+                                <div class="stat-icon success">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value" id="totalOrders">0</div>
+                            <div class="stat-label">Total Orders</div>
+                        </div>
+                        <div class="stat-card" onclick="switchView('users')">
+                            <div class="stat-header">
+                                <div class="stat-icon info">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value" id="totalUsers">0</div>
+                            <div class="stat-label">Total Users</div>
+                        </div>
+                        <div class="stat-card" onclick="switchView('orders')">
+                            <div class="stat-header">
+                                <div class="stat-icon warning">
+                                    <i class="fas fa-rupee-sign"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value" id="totalRevenue">₹0</div>
+                            <div class="stat-label">Total Revenue</div>
+                        </div>
+                    </div>
+
+                    <!-- Categories Quick Access -->
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fas fa-tags"></i> Product Categories</h3>
+                            <a onclick="switchView('categories')" style="color: var(--primary); cursor: pointer; font-size: 14px;">View All →</a>
+                        </div>
+                        <div class="content-area" style="padding: 20px;">
+                            <div id="categoriesGrid" class="stats-grid"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Orders</h3>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Product</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentOrdersList">
+                                    <tr>
+                                        <td colspan="6" class="empty-state">
+                                            <i class="fas fa-inbox"></i>
+                                            <h3>No orders yet</h3>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products View -->
+            <div id="productsView" class="view-section">
+                <div class="topbar">
+                    <h1><i class="fas fa-book"></i> Products Management</h1>
+                    <div class="topbar-actions">
+                        <button class="btn btn-success" onclick="openProductModal()">
+                            <i class="fas fa-plus"></i>
+                            <span>Add Product</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="content-area">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">All Courses</h3>
+                            <div class="search-box">
+                                <input type="text" id="productSearch" placeholder="Search courses or materials..." onkeyup="searchProducts()">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+                        <div class="loading" id="productsLoading">
+                            <div class="spinner"></div>
+                            <p>Loading courses...</p>
+                        </div>
+                        <div id="modulesContainer" style="padding: 20px;">
+                            <!-- Courses will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders View -->
+            <div id="ordersView" class="view-section">
+                <div class="topbar">
+                    <h1><i class="fas fa-shopping-cart"></i> Orders Management</h1>
+                </div>
+                <div class="content-area">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">All Orders</h3>
+                            <div class="search-box">
+                                <input type="text" id="orderSearch" placeholder="Search orders...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+                        <div class="loading" id="ordersLoading">
+                            <div class="spinner"></div>
+                            <p>Loading orders...</p>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Product</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ordersList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users View -->
+            <div id="usersView" class="view-section">
+                <div class="topbar">
+                    <h1><i class="fas fa-users"></i> Users Management</h1>
+                </div>
+                <div class="content-area">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">All Users</h3>
+                            <div class="search-box">
+                                <input type="text" id="userSearch" placeholder="Search users...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+                        <div class="loading" id="usersLoading">
+                            <div class="spinner"></div>
+                            <p>Loading users...</p>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Mobile Number</th>
+                                        <th>School</th>
+                                        <th>Village</th>
+                                        <th>Class</th>
+                                        <th>Joined</th>
+                                        <th>Profile</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories View -->
+            <div id="categoriesView" class="view-section">
+                <div class="topbar">
+                    <h1><i class="fas fa-tags"></i> Categories</h1>
+                </div>
+                <div class="content-area">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">All Categories</h3>
+                        </div>
+                        <div class="loading" id="categoriesLoading">
+                            <div class="spinner"></div>
+                            <p>Loading categories...</p>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Category Name</th>
+                                        <th>Description</th>
+                                        <th>Products</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="categoriesList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activities View -->
+            <div id="activitiesView" class="view-section">
+                <div class="topbar">
+                    <h1><i class="fas fa-history"></i> Activity Log</h1>
+                </div>
+                <div class="content-area">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Activities</h3>
+                        </div>
+                        <div class="loading" id="activitiesLoading">
+                            <div class="spinner"></div>
+                            <p>Loading activities...</p>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Action</th>
+                                        <th>Description</th>
+                                        <th>Admin</th>
+                                        <th>Date & Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="activitiesList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"><i class="fas fa-plus-circle"></i> Add New Product</h2>
+                <button class="close-btn" onclick="closeProductModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Product Name *</label>
+                            <input type="text" id="productName" required placeholder="Enter product name">
+                        </div>
+                        <div class="form-group">
+                            <label for="productCategory">Category *</label>
+                            <select id="productCategory" required>
+                                <option value="">Select category</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Price (₹) *</label>
+                            <input type="number" id="productPrice" min="0" step="0.01" required placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="productStatus">Status</label>
+                            <select id="productStatus">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="productDescription">Description (optional)</label>
+                        <textarea id="productDescription" placeholder="Enter product description"></textarea>
+                    </div>
+                    
+                    <!-- Current Files Display (for edit mode) -->
+                    <div id="currentFilesSection" style="display: none; margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: 600; color: #374151;">Current Files</label>
+                        <div id="currentFilesList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>PDF File <span id="pdfFileLabel"></span></label>
+                        <div class="file-upload" onclick="document.getElementById('productFile').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload PDF file</p>
+                            <p style="font-size: 12px; color: #9ca3af; margin-top: 5px;">Max size: 50MB</p>
+                            <div class="file-name" id="fileName"></div>
+                        </div>
+                        <input type="file" id="productFile" accept=".pdf" onchange="displayFileName()">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Thumbnail Image (optional) <span id="thumbnailLabel"></span></label>
+                        <div class="file-upload" onclick="document.getElementById('thumbnailFile').click()">
+                            <i class="fas fa-image"></i>
+                            <p>Click to upload thumbnail image</p>
+                            <p style="font-size: 12px; color: #9ca3af; margin-top: 5px;">Max size: 5MB</p>
+                            <div class="file-name" id="thumbnailName"></div>
+                        </div>
+                        <input type="file" id="thumbnailFile" accept="image/*" onchange="displayThumbnailName()">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Sample PDF (optional) <span id="sampleLabel"></span></label>
+                        <div class="file-upload" onclick="document.getElementById('sampleFile').click()">
+                            <i class="fas fa-file"></i>
+                            <p>Click to upload sample PDF</p>
+                            <p style="font-size: 12px; color: #9ca3af; margin-top: 5px;">Max size: 20MB</p>
+                            <div class="file-name" id="sampleName"></div>
+                        </div>
+                        <input type="file" id="sampleFile" accept=".pdf" onchange="displaySampleName()">
+                    </div>
+                    <button type="submit" class="btn-primary" style="margin-top: 20px;">
+                        <i class="fas fa-save"></i>
+                        <span>Save Product</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="productDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-info-circle"></i> Product Details</h2>
+                <button class="close-btn" onclick="closeProductDetailsModal()">×</button>
+            </div>
+            <div class="modal-body" id="productDetailsContent">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://pdf-platform-backend-15713977719.us-central1.run.app/api';
+
+        let token = localStorage.getItem('adminToken');
+        let currentView = 'dashboard';
+        let allProducts = [];
+        let allCategories = [];
+        let currentCategoryFilter = 'all';
+
+        // Global fetch wrapper with error handling and cross-browser compatibility
+        async function apiRequest(url, options = {}) {
+            try {
+                const defaultHeaders = {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                };
+
+                // Add authorization header if token exists
+                if (token && !options.noAuth) {
+                    defaultHeaders['Authorization'] = `Bearer ${token}`;
+                }
+
+                const config = {
+                    ...options,
+                    headers: {
+                        ...defaultHeaders,
+                        ...options.headers,
+                    },
+                };
+
+                const response = await fetch(url, config);
+
+                // Handle 401 Unauthorized
+                if (response.status === 401) {
+                    console.error('Authentication failed - token expired or invalid');
+                    if (token) {
+                        alert('Session expired. Please login again.');
+                        logout();
+                    }
+                    return null;
+                }
+
+                return response;
+            } catch (error) {
+                console.error('API Request Error:', error);
+                throw error;
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            if (token) {
+                showDashboard();
+            } else {
+                document.getElementById('loginPage').style.display = 'flex';
+            }
+        });
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const loginBtn = document.getElementById('loginBtn');
+            const loginError = document.getElementById('loginError');
+            
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+            loginError.style.display = 'none';
+
+            try {
+                const response = await fetch(`${API_URL}/auth/admin/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: document.getElementById('email').value,
+                        password: document.getElementById('password').value
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    token = data.token;
+                    localStorage.setItem('adminToken', token);
+                    localStorage.setItem('adminEmail', data.user.email);
+                    showDashboard();
+                } else {
+                    loginError.textContent = data.error || 'Invalid credentials';
+                    loginError.style.display = 'block';
+                }
+            } catch (error) {
+                loginError.textContent = 'Network error. Please try again.';
+                loginError.style.display = 'block';
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<span>Sign In</span>';
+            }
+        });
+
+        // Show Dashboard
+        function showDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            
+            const adminEmail = localStorage.getItem('adminEmail') || 'admin@example.com';
+            document.getElementById('adminEmail').textContent = adminEmail;
+            document.getElementById('adminName').textContent = 'Admin';
+
+            loadStats();
+            loadCategories();
+            switchView('dashboard');
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('adminToken');
+                localStorage.removeItem('adminEmail');
+                token = null;
+                location.reload();
+            }
+        }
+
+        // Navigation
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const view = this.getAttribute('data-view');
+                switchView(view);
+            });
+        });
+
+        function switchView(view) {
+            // Update menu
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-view="${view}"]`).classList.add('active');
+
+            // Update content
+            document.querySelectorAll('.view-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${view}View`).classList.add('active');
+
+            currentView = view;
+
+            // Load data for the view
+            switch(view) {
+                case 'dashboard':
+                    loadStats();
+                    break;
+                case 'products':
+                    loadProducts();
+                    break;
+                case 'orders':
+                    loadOrders();
+                    break;
+                case 'users':
+                    loadUsers();
+                    break;
+                case 'categories':
+                    loadCategoriesView();
+                    break;
+                case 'activities':
+                    loadActivities();
+                    break;
+            }
+        }
+
+        // Load Stats
+        async function loadStats() {
+            try {
+                // Check token first
+                if (!token) {
+                    console.error('No authentication token found');
+                    logout();
+                    return;
+                }
+
+                const [productsRes, ordersRes, usersRes] = await Promise.all([
+                    apiRequest(`${API_URL}/products`, { noAuth: true }),
+                    apiRequest(`${API_URL}/orders`),
+                    apiRequest(`${API_URL}/users`)
+                ]);
+
+                // Check if any request failed
+                if (!productsRes || !ordersRes || !usersRes) {
+                    console.error('Failed to load dashboard data');
+                    return;
+                }
+
+                const products = await productsRes.json();
+                const orders = await ordersRes.json();
+                const users = await usersRes.json();
+
+                allProducts = products.data || [];
+                const allUsers = users.data || users.users || [];
+                const regularUsers = allUsers.filter(u => u.role === 'user');
+
+                document.getElementById('totalProducts').textContent = allProducts.length;
+                document.getElementById('totalOrders').textContent = orders.data?.length || 0;
+                document.getElementById('totalUsers').textContent = regularUsers.length;
+
+                const revenue = orders.data?.reduce((sum, order) => sum + parseFloat(order.total_amount || 0), 0) || 0;
+                document.getElementById('totalRevenue').textContent = `₹${revenue.toFixed(2)}`;
+
+                // Load recent orders
+                if (orders.data && orders.data.length > 0) {
+                    loadRecentOrders(orders.data.slice(0, 5));
+                }
+
+                // Load category cards on dashboard
+                loadCategoryCards();
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Load Recent Orders
+        function loadRecentOrders(orders) {
+            const list = document.getElementById('recentOrdersList');
+            if (!orders || orders.length === 0) {
+                list.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: #9ca3af;">No orders found</td></tr>';
+                return;
+            }
+
+            list.innerHTML = orders.map(order => `
+                <tr>
+                    <td><strong>#${order.id.substring(0, 8)}</strong></td>
+                    <td>${order.users?.name || 'N/A'}</td>
+                    <td>${order.order_items?.[0]?.products?.title || 'N/A'}</td>
+                    <td><strong>₹${parseFloat(order.total_amount).toFixed(2)}</strong></td>
+                    <td><span class="badge badge-${order.status === 'completed' ? 'success' : order.status === 'pending' ? 'warning' : 'info'}">${order.status}</span></td>
+                    <td>${new Date(order.created_at).toLocaleDateString()}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Load Products with Modules
+        async function loadProducts() {
+            const loading = document.getElementById('productsLoading');
+            const container = document.getElementById('modulesContainer');
+            
+            loading.style.display = 'block';
+            
+            try {
+                // Fetch modules
+                const modulesResponse = await apiRequest(`${API_URL}/modules`);
+                if (!modulesResponse || !modulesResponse.ok) {
+                    throw new Error('Failed to fetch modules');
+                }
+                
+                const modulesResult = await modulesResponse.json();
+                const modules = modulesResult.modules || modulesResult.data || [];
+
+                if (modules.length === 0) {
+                    loading.style.display = 'none';
+                    container.innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><h3>No courses found</h3><p>Please configure courses first</p></div>';
+                    return;
+                }
+
+                // Fetch all products
+                const productsResponse = await apiRequest(`${API_URL}/products`, { noAuth: true });
+                if (!productsResponse || !productsResponse.ok) {
+                    throw new Error('Failed to fetch products');
+                }
+                
+                const productsResult = await productsResponse.json();
+                allProducts = productsResult.data || [];
+
+                loading.style.display = 'none';
+                displayModulesWithProducts(modules, allProducts);
+            } catch (error) {
+                loading.style.display = 'none';
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: #ef4444;"><i class="fas fa-exclamation-circle" style="font-size: 48px; margin-bottom: 20px;"></i><h3>Error loading modules</h3><p>' + error.message + '</p></div>';
+            }
+        }
+
+        function displayModulesWithProducts(modules, products) {
+            const container = document.getElementById('modulesContainer');
+            
+            const modulesHTML = modules.map(module => {
+                const moduleProducts = products.filter(p => p.module_id === module.id);
+                const productCount = moduleProducts.length;
+                
+                return `
+                    <div class="module-card" data-module-id="${module.id}">
+                        <div class="module-header" onclick="toggleModule('${module.id}')">
+                            <div class="module-info">
+                                <div class="module-icon">
+                                    <i class="${module.icon || 'fas fa-book'}"></i>
+                                </div>
+                                <div class="module-details">
+                                    <h3>${module.name}</h3>
+                                    <p>${module.description || 'No description'}</p>
+                                </div>
+                            </div>
+                            <div class="module-meta">
+                                <div class="module-count">${productCount} Materials</div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-products" id="module-products-${module.id}">
+                            ${productCount === 0 ? 
+                                '<div class="empty-state"><i class="fas fa-box-open"></i><p>No materials in this course yet</p></div>' :
+                                moduleProducts.map(product => `
+                                    <div class="product-item" data-product-id="${product.id}">
+                                        <div class="product-main">
+                                            <div class="product-thumbnail">
+                                                <i class="fas fa-file-pdf"></i>
+                                            </div>
+                                            <div class="product-info">
+                                                <h4>
+                                                    ${product.title}
+                                                    ${product.file_type ? `
+                                                        <span style="background: ${product.file_type === 'video' ? '#ef4444' : '#10b981'}; color: white; font-size: 10px; padding: 2px 8px; border-radius: 12px; margin-left: 8px; font-weight: 600;">
+                                                            ${product.file_type === 'video' ? '🎥 VIDEO' : '📄 PDF'}
+                                                        </span>
+                                                    ` : ''}
+                                                </h4>
+                                                <p>${product.description ? (product.description.substring(0, 80) + '...') : 'No description'}</p>
+                                            </div>
+                                        </div>
+                                        <div class="product-price">₹${parseFloat(product.price).toFixed(2)}</div>
+                                        <div class="product-actions">
+                                            <button class="btn-icon btn-info" onclick="toggleProductDetails('${product.id}')" title="View Documents">
+                                                <i class="fas fa-folder-open"></i>
+                                            </button>
+                                            <button class="btn-icon btn-edit" onclick="editProduct('${product.id}')" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon btn-delete" onclick="deleteProduct('${product.id}')" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="product-details-section" id="product-details-${product.id}">
+                                        <div style="background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                                            <h4 style="margin: 0 0 12px 0; font-size: 15px; color: #1f2937; display: flex; align-items: center; gap: 8px;">
+                                                <i class="fas fa-info-circle" style="color: var(--primary);"></i>
+                                                Product Information
+                                            </h4>
+                                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
+                                                <div>
+                                                    <label style="font-size: 11px; color: #6b7280; display: block; margin-bottom: 4px; text-transform: uppercase; font-weight: 600;">Created</label>
+                                                    <div style="font-weight: 600; color: #1f2937;">${new Date(product.created_at).toLocaleDateString()}</div>
+                                                </div>
+                                                <div>
+                                                    <label style="font-size: 11px; color: #6b7280; display: block; margin-bottom: 4px; text-transform: uppercase; font-weight: 600;">Status</label>
+                                                    <span class="badge badge-success">Active</span>
+                                                </div>
+                                                <div>
+                                                    <label style="font-size: 11px; color: #6b7280; display: block; margin-bottom: 4px; text-transform: uppercase; font-weight: 600;">Downloads</label>
+                                                    <div style="font-weight: 600; color: #1f2937;">${product.download_count || 0}</div>
+                                                </div>
+                                                <div>
+                                                    <label style="font-size: 11px; color: #6b7280; display: block; margin-bottom: 4px; text-transform: uppercase; font-weight: 600;">Price</label>
+                                                    <div style="font-weight: 700; color: var(--success);">₹${parseFloat(product.price).toFixed(2)}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div style="background: white; border: 2px solid #e5e7eb; border-radius: 8px; padding: 15px;">
+                                            <h4 style="margin: 0 0 15px 0; font-size: 15px; color: #1f2937; display: flex; align-items: center; gap: 8px;">
+                                                <i class="fas fa-folder-open" style="color: var(--warning);"></i>
+                                                Documents for "${product.title}"
+                                            </h4>
+                                            ${product.file_url || product.thumbnail_url ? `
+                                                <div style="display: flex; flex-direction: column; gap: 12px;">
+                                                    ${product.file_url ? `
+                                                        <div style="background: #fef3c7; border: 2px solid #fbbf24; border-radius: 8px; padding: 15px; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s ease;">
+                                                            <div style="flex: 1; display: flex; align-items: center; gap: 12px;">
+                                                                <div style="width: 48px; height: 48px; background: white; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                                                    <i class="fas fa-file-pdf" style="color: #ef4444; font-size: 24px;"></i>
+                                                                </div>
+                                                                <div>
+                                                                    <div style="font-weight: 700; color: #92400e; margin-bottom: 3px;">Study Material PDF</div>
+                                                                    <div style="font-size: 12px; color: #78350f;">Main document for this product</div>
+                                                                </div>
+                                                            </div>
+                                                            <a href="${product.file_url}" target="_blank" class="btn btn-success" style="padding: 10px 16px; font-size: 13px; white-space: nowrap;">
+                                                                <i class="fas fa-download"></i> Download PDF
+                                                            </a>
+                                                        </div>
+                                                    ` : ''}
+                                                    ${product.thumbnail_url ? `
+                                                        <div style="background: #dbeafe; border: 2px solid #3b82f6; border-radius: 8px; padding: 15px; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s ease;">
+                                                            <div style="flex: 1; display: flex; align-items: center; gap: 12px;">
+                                                                <div style="width: 48px; height: 48px; background: white; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                                                    <i class="fas fa-image" style="color: #3b82f6; font-size: 24px;"></i>
+                                                                </div>
+                                                                <div>
+                                                                    <div style="font-weight: 700; color: #1e40af; margin-bottom: 3px;">Product Thumbnail</div>
+                                                                    <div style="font-size: 12px; color: #1e3a8a;">Preview image for this product</div>
+                                                                </div>
+                                                            </div>
+                                                            <a href="${product.thumbnail_url}" target="_blank" class="btn" style="background: #3b82f6; color: white; padding: 10px 16px; font-size: 13px; white-space: nowrap;">
+                                                                <i class="fas fa-eye"></i> View Image
+                                                            </a>
+                                                        </div>
+                                                    ` : ''}
+                                                </div>
+                                            ` : `
+                                                <div style="text-align: center; padding: 30px; background: #f9fafb; border-radius: 8px; border: 2px dashed #d1d5db;">
+                                                    <i class="fas fa-folder-open" style="font-size: 48px; color: #d1d5db; margin-bottom: 15px;"></i>
+                                                    <h4 style="margin: 0 0 8px 0; color: #6b7280; font-size: 16px;">No Documents Available</h4>
+                                                    <p style="margin: 0; color: #9ca3af; font-size: 14px;">Upload PDF files and images for this product</p>
+                                                </div>
+                                            `}
+                                        </div>
+                                    </div>
+                                `).join('')
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = modulesHTML;
+        }
+
+        function toggleModule(moduleId) {
+            const productsDiv = document.getElementById(`module-products-${moduleId}`);
+            const icon = event.currentTarget.querySelector('.module-toggle i');
+            
+            if (productsDiv.classList.contains('expanded')) {
+                productsDiv.classList.remove('expanded');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                productsDiv.classList.add('expanded');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+
+        function toggleProductDetails(productId) {
+            const detailsDiv = document.getElementById(`product-details-${productId}`);
+            
+            if (detailsDiv.classList.contains('visible')) {
+                detailsDiv.classList.remove('visible');
+            } else {
+                // Hide all other product details
+                document.querySelectorAll('.product-details-section.visible').forEach(div => {
+                    div.classList.remove('visible');
+                });
+                detailsDiv.classList.add('visible');
+            }
+        }
+
+        function searchProducts() {
+            const searchTerm = document.getElementById('productSearch').value.toLowerCase();
+            const moduleCards = document.querySelectorAll('.module-card');
+            
+            moduleCards.forEach(card => {
+                const moduleName = card.querySelector('.module-details h3').textContent.toLowerCase();
+                const productItems = card.querySelectorAll('.product-item');
+                let hasVisibleProduct = false;
+                
+                productItems.forEach(item => {
+                    const productName = item.querySelector('.product-info h4').textContent.toLowerCase();
+                    const productDesc = item.querySelector('.product-info p').textContent.toLowerCase();
+                    
+                    if (productName.includes(searchTerm) || productDesc.includes(searchTerm) || moduleName.includes(searchTerm) || searchTerm === '') {
+                        item.style.display = 'flex';
+                        hasVisibleProduct = true;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                // Show/hide module based on search results
+                if (hasVisibleProduct || moduleName.includes(searchTerm) || searchTerm === '') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function displayProducts(products) {
+            const list = document.getElementById('productsList');
+            
+            if (!products || products.length === 0) {
+                list.innerHTML = '<tr><td colspan="7" class="empty-state"><i class="fas fa-box-open"></i><h3>No products in this category</h3></td></tr>';
+                return;
+            }
+
+            list.innerHTML = products.map(product => `
+                <tr>
+                    <td><strong>${product.title}</strong></td>
+                    <td>${product.categories?.name || 'N/A'}</td>
+                    <td><strong>₹${parseFloat(product.price).toFixed(2)}</strong></td>
+                    <td>
+                        <button class="btn-icon btn-edit" onclick="viewProductDetails('${product.id}')" title="View Files">
+                            <i class="fas fa-file-pdf"></i>
+                        </button>
+                    </td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td>${new Date(product.created_at).toLocaleDateString()}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn-icon btn-edit" onclick="editProduct('${product.id}')" title="Edit Product">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-edit" onclick="viewProductDetails('${product.id}')" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deleteProduct('${product.id}')" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function filterProductsByCategory(categoryId) {
+            currentCategoryFilter = categoryId;
+            const filtered = categoryId === 'all' ? allProducts : allProducts.filter(p => p.category_id === categoryId);
+            
+            const categoryName = categoryId === 'all' ? 'All Products' : (allCategories.find(c => c.id === categoryId)?.name || 'Products');
+            document.getElementById('productsCardTitle').textContent = categoryName;
+            document.getElementById('productsViewTitle').textContent = categoryName;
+            
+            displayProducts(filtered);
+
+            // Update filter buttons
+            document.querySelectorAll('#categoryFilters button').forEach(btn => {
+                btn.style.background = '';
+                btn.style.color = '';
+            });
+            event.target.style.background = 'var(--primary)';
+            event.target.style.color = 'white';
+        }
+
+        function viewProductDetails(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('productDetailsModal');
+            const content = document.getElementById('productDetailsContent');
+
+            content.innerHTML = `
+                <div style="padding: 10px;">
+                    <div style="margin-bottom: 20px;">
+                        <h3 style="color: var(--primary); margin-bottom: 10px;">${product.title}</h3>
+                        <p style="color: #6b7280; font-size: 14px;">${product.description || 'No description available'}</p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px;">
+                        <div>
+                            <label style="font-size: 12px; color: #6b7280; display: block; margin-bottom: 5px;">Category</label>
+                            <div style="font-weight: 600;">${product.categories?.name || 'N/A'}</div>
+                        </div>
+                        <div>
+                            <label style="font-size: 12px; color: #6b7280; display: block; margin-bottom: 5px;">Price</label>
+                            <div style="font-weight: 600; color: var(--success);">₹${parseFloat(product.price).toFixed(2)}</div>
+                        </div>
+                        <div>
+                            <label style="font-size: 12px; color: #6b7280; display: block; margin-bottom: 5px;">Created</label>
+                            <div style="font-weight: 600;">${new Date(product.created_at).toLocaleDateString()}</div>
+                        </div>
+                        <div>
+                            <label style="font-size: 12px; color: #6b7280; display: block; margin-bottom: 5px;">Status</label>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                    </div>
+
+                    <div style="background: #f9fafb; padding: 20px; border-radius: 12px;">
+                        <h4 style="margin-bottom: 15px; color: #1f2937;"><i class="fas fa-file-pdf"></i> Product Files</h4>
+                        ${product.pdf_url ? `
+                            <div style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <i class="fas fa-file-pdf" style="color: #ef4444; font-size: 24px; margin-right: 10px;"></i>
+                                    <span style="font-weight: 600;">Main PDF File</span>
+                                </div>
+                                <a href="${product.pdf_url}" target="_blank" class="btn btn-success" style="padding: 8px 16px;">
+                                    <i class="fas fa-download"></i> Download
+                                </a>
+                            </div>
+                        ` : '<p style="color: #9ca3af; text-align: center;">No PDF file available</p>'}
+                        
+                        ${product.thumbnail_url ? `
+                            <div style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <i class="fas fa-image" style="color: #3b82f6; font-size: 24px; margin-right: 10px;"></i>
+                                    <span style="font-weight: 600;">Thumbnail Image</span>
+                                </div>
+                                <a href="${product.thumbnail_url}" target="_blank" class="btn" style="background: #3b82f6; color: white; padding: 8px 16px;">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                            </div>
+                        ` : ''}
+
+                        ${product.sample_url ? `
+                            <div style="background: white; padding: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <i class="fas fa-file" style="color: #f59e0b; font-size: 24px; margin-right: 10px;"></i>
+                                    <span style="font-weight: 600;">Sample PDF</span>
+                                </div>
+                                <a href="${product.sample_url}" target="_blank" class="btn" style="background: #f59e0b; color: white; padding: 8px 16px;">
+                                    <i class="fas fa-download"></i> Download
+                                </a>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+
+            modal.classList.add('active');
+        }
+
+        function closeProductDetailsModal() {
+            document.getElementById('productDetailsModal').classList.remove('active');
+        }
+
+        async function loadCategoryCards() {
+            try {
+                const response = await fetch(`${API_URL}/categories`);
+                const result = await response.json();
+                allCategories = result.data || [];
+
+                const grid = document.getElementById('categoriesGrid');
+                if (allCategories.length === 0) {
+                    grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #9ca3af;">No categories found</p>';
+                    return;
+                }
+
+                // Count products per category
+                const categoryCounts = {};
+                allProducts.forEach(product => {
+                    categoryCounts[product.category_id] = (categoryCounts[product.category_id] || 0) + 1;
+                });
+
+                grid.innerHTML = allCategories.map(cat => `
+                    <div class="category-card" onclick="viewCategoryProducts('${cat.id}', '${cat.name}')">
+                        <div class="category-name">${cat.name}</div>
+                        <div class="category-count">${categoryCounts[cat.id] || 0}</div>
+                        <div style="font-size: 12px; color: #6b7280; margin-top: 5px;">Products</div>
+                    </div>
+                `).join('');
+
+                // Also update filter buttons in products view
+                updateCategoryFilters();
+            } catch (error) {
+                console.error('Error loading category cards:', error);
+            }
+        }
+
+        function updateCategoryFilters() {
+            const filters = document.getElementById('categoryFilters');
+            if (!allCategories.length) return;
+
+            const categoryCounts = {};
+            allProducts.forEach(product => {
+                categoryCounts[product.category_id] = (categoryCounts[product.category_id] || 0) + 1;
+            });
+
+            filters.innerHTML = `
+                <button class="btn" onclick="filterProductsByCategory('all')" style="background: var(--primary); color: white;">
+                    <i class="fas fa-th"></i> All Products (${allProducts.length})
+                </button>
+            ` + allCategories.map(cat => `
+                <button class="btn" onclick="filterProductsByCategory('${cat.id}')" style="background: #e5e7eb; color: #374151;">
+                    <i class="fas fa-tag"></i> ${cat.name} (${categoryCounts[cat.id] || 0})
+                </button>
+            `).join('');
+        }
+
+        function viewCategoryProducts(categoryId, categoryName) {
+            currentCategoryFilter = categoryId;
+            switchView('products');
+            setTimeout(() => {
+                filterProductsByCategory(categoryId);
+            }, 100);
+        }
+
+        // Load Orders
+        async function loadOrders() {
+            const loading = document.getElementById('ordersLoading');
+            const list = document.getElementById('ordersList');
+            
+            loading.style.display = 'block';
+            
+            try {
+                const response = await apiRequest(`${API_URL}/orders`);
+                if (!response) {
+                    loading.style.display = 'none';
+                    return;
+                }
+                
+                const result = await response.json();
+
+                loading.style.display = 'none';
+
+                if (!result.data || result.data.length === 0) {
+                    list.innerHTML = '<tr><td colspan="7" class="empty-state"><i class="fas fa-shopping-cart"></i><h3>No orders found</h3></td></tr>';
+                    return;
+                }
+
+                list.innerHTML = result.data.map(order => `
+                    <tr>
+                        <td><strong>#${order.id.substring(0, 8)}</strong></td>
+                        <td>${order.users?.name || 'N/A'}</td>
+                        <td>${order.order_items?.[0]?.products?.title || 'N/A'}</td>
+                        <td><strong>₹${parseFloat(order.total_amount).toFixed(2)}</strong></td>
+                        <td><span class="badge badge-${order.status === 'completed' ? 'success' : order.status === 'pending' ? 'warning' : 'info'}">${order.status}</span></td>
+                        <td>${new Date(order.created_at).toLocaleString()}</td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn-icon btn-edit" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                loading.style.display = 'none';
+                list.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px; color: #ef4444;">Error loading orders</td></tr>';
+            }
+        }
+
+        // Load Users
+        async function loadUsers() {
+            const loading = document.getElementById('usersLoading');
+            const list = document.getElementById('usersList');
+            
+            loading.style.display = 'block';
+            
+            try {
+                const response = await apiRequest(`${API_URL}/users`);
+                if (!response) {
+                    loading.style.display = 'none';
+                    list.innerHTML = '<tr><td colspan="8" class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>Failed to load users</h3><p>Authentication error or network issue</p></td></tr>';
+                    return;
+                }
+                
+                const result = await response.json();
+                console.log('Users API response:', result);
+
+                loading.style.display = 'none';
+
+                // Check if data exists and has users
+                const users = result.data || result.users || [];
+                const regularUsers = users.filter(user => user.role === 'user');
+
+                if (regularUsers.length === 0) {
+                    list.innerHTML = '<tr><td colspan="8" class="empty-state"><i class="fas fa-users"></i><h3>No users found</h3><p>No regular users registered yet. Total in DB: ' + users.length + '</p></td></tr>';
+                    return;
+                }
+
+                list.innerHTML = regularUsers.map(user => `
+                    <tr>
+                        <td><strong>${user.full_name || 'Not Set'}</strong></td>
+                        <td>${user.phone_number || 'N/A'}</td>
+                        <td>${user.school || 'Not Set'}</td>
+                        <td>${user.village || 'Not Set'}</td>
+                        <td>${user.class || 'Not Set'}</td>
+                        <td>${new Date(user.created_at).toLocaleDateString()}</td>
+                        <td>
+                            ${user.is_profile_complete 
+                                ? '<span class="badge badge-success"><i class="fas fa-check-circle"></i> Complete</span>' 
+                                : '<span class="badge badge-warning"><i class="fas fa-exclamation-circle"></i> Incomplete</span>'
+                            }
+                        </td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn-icon btn-edit" onclick="viewUserDetails('${user.id}')" title="View Profile">
+                                    <i class="fas fa-user"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+                
+                // Update stats display if it exists
+                const totalUsersElement = document.getElementById('totalUsers');
+                if (totalUsersElement) {
+                    totalUsersElement.textContent = regularUsers.length;
+                }
+            } catch (error) {
+                console.error('Load users error:', error);
+                loading.style.display = 'none';
+                list.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 40px; color: #ef4444;"><i class="fas fa-exclamation-circle" style="font-size: 48px; margin-bottom: 15px; display: block;"></i><h3>Error loading users</h3><p>' + error.message + '</p></td></tr>';
+            }
+        }
+
+        // Load Categories
+        async function loadCategories() {
+            try {
+                const response = await fetch(`${API_URL}/categories`);
+                const result = await response.json();
+
+                const select = document.getElementById('productCategory');
+                if (result.data && result.data.length > 0) {
+                    select.innerHTML = '<option value="">Select category</option>' + 
+                        result.data.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
+                }
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+
+        // Load Categories View
+        async function loadCategoriesView() {
+            const loading = document.getElementById('categoriesLoading');
+            const list = document.getElementById('categoriesList');
+            
+            loading.style.display = 'block';
+            
+            try {
+                const response = await fetch(`${API_URL}/categories`);
+                const result = await response.json();
+
+                loading.style.display = 'none';
+
+                if (!result.data || result.data.length === 0) {
+                    list.innerHTML = '<tr><td colspan="4" class="empty-state"><i class="fas fa-tags"></i><h3>No categories found</h3></td></tr>';
+                    return;
+                }
+
+                list.innerHTML = result.data.map(cat => `
+                    <tr>
+                        <td><strong>${cat.name}</strong></td>
+                        <td>${cat.description || 'N/A'}</td>
+                        <td><span class="badge badge-info">${cat.products?.length || 0}</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                loading.style.display = 'none';
+                list.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 40px; color: #ef4444;">Error loading categories</td></tr>';
+            }
+        }
+
+        // Load Activities
+        async function loadActivities() {
+            const loading = document.getElementById('activitiesLoading');
+            const list = document.getElementById('activitiesList');
+            
+            loading.style.display = 'block';
+            
+            try {
+                const response = await fetch(`${API_URL}/activities`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await response.json();
+
+                loading.style.display = 'none';
+
+                if (!result.data || result.data.length === 0) {
+                    list.innerHTML = '<tr><td colspan="4" class="empty-state"><i class="fas fa-history"></i><h3>No activities found</h3></td></tr>';
+                    return;
+                }
+
+                list.innerHTML = result.data.map(activity => `
+                    <tr>
+                        <td><strong>${activity.action}</strong></td>
+                        <td>${activity.description}</td>
+                        <td>${activity.admins?.email || 'System'}</td>
+                        <td>${new Date(activity.created_at).toLocaleString()}</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                loading.style.display = 'none';
+                list.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 40px; color: #ef4444;">Error loading activities</td></tr>';
+            }
+        }
+
+        // Product Modal
+        function openProductModal() {
+            document.getElementById('productModal').classList.add('active');
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-plus-circle"></i> Add New Product';
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = '';
+            document.getElementById('fileName').textContent = '';
+            document.getElementById('thumbnailName').textContent = '';
+            document.getElementById('sampleName').textContent = '';
+            document.getElementById('currentFilesSection').style.display = 'none';
+            document.getElementById('pdfFileLabel').textContent = '';
+            document.getElementById('thumbnailLabel').textContent = '';
+            document.getElementById('sampleLabel').textContent = '';
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        function displayFileName() {
+            const input = document.getElementById('productFile');
+            const fileName = document.getElementById('fileName');
+            if (input.files[0]) {
+                fileName.textContent = `Selected: ${input.files[0].name}`;
+            }
+        }
+
+        function displayThumbnailName() {
+            const input = document.getElementById('thumbnailFile');
+            const fileName = document.getElementById('thumbnailName');
+            if (input.files[0]) {
+                fileName.textContent = `Selected: ${input.files[0].name}`;
+            }
+        }
+
+        function displaySampleName() {
+            const input = document.getElementById('sampleFile');
+            const fileName = document.getElementById('sampleName');
+            if (input.files[0]) {
+                fileName.textContent = `Selected: ${input.files[0].name}`;
+            }
+        }
+
+        // Edit Product
+        async function editProduct(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-edit"></i> Edit Product';
+            document.getElementById('productModal').classList.add('active');
+            
+            // Fill form
+            document.getElementById('productId').value = product.id;
+            document.getElementById('productName').value = product.title;
+            document.getElementById('productCategory').value = product.category_id;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productDescription').value = product.description || '';
+
+            // Show current files
+            const currentFilesSection = document.getElementById('currentFilesSection');
+            const currentFilesList = document.getElementById('currentFilesList');
+            
+            if (product.pdf_url || product.thumbnail_url || product.sample_url) {
+                currentFilesSection.style.display = 'block';
+                let filesHtml = '';
+                
+                if (product.pdf_url) {
+                    filesHtml += `
+                        <div style="background: #f9fafb; padding: 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <i class="fas fa-file-pdf" style="color: #ef4444; margin-right: 8px;"></i>
+                                <span style="font-weight: 600;">Current PDF File</span>
+                            </div>
+                            <a href="${product.pdf_url}" target="_blank" style="color: var(--primary); text-decoration: none; font-size: 14px;">
+                                <i class="fas fa-external-link-alt"></i> View
+                            </a>
+                        </div>
+                    `;
+                    document.getElementById('pdfFileLabel').textContent = '(Replace existing)';
+                }
+                
+                if (product.thumbnail_url) {
+                    filesHtml += `
+                        <div style="background: #f9fafb; padding: 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <i class="fas fa-image" style="color: #3b82f6; margin-right: 8px;"></i>
+                                <span style="font-weight: 600;">Current Thumbnail</span>
+                            </div>
+                            <a href="${product.thumbnail_url}" target="_blank" style="color: var(--primary); text-decoration: none; font-size: 14px;">
+                                <i class="fas fa-external-link-alt"></i> View
+                            </a>
+                        </div>
+                    `;
+                    document.getElementById('thumbnailLabel').textContent = '(Replace existing)';
+                }
+                
+                if (product.sample_url) {
+                    filesHtml += `
+                        <div style="background: #f9fafb; padding: 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <i class="fas fa-file" style="color: #f59e0b; margin-right: 8px;"></i>
+                                <span style="font-weight: 600;">Current Sample PDF</span>
+                            </div>
+                            <a href="${product.sample_url}" target="_blank" style="color: var(--primary); text-decoration: none; font-size: 14px;">
+                                <i class="fas fa-external-link-alt"></i> View
+                            </a>
+                        </div>
+                    `;
+                    document.getElementById('sampleLabel').textContent = '(Replace existing)';
+                }
+                
+                currentFilesList.innerHTML = filesHtml;
+            } else {
+                currentFilesSection.style.display = 'none';
+            }
+
+            // Clear file inputs
+            document.getElementById('fileName').textContent = '';
+            document.getElementById('thumbnailName').textContent = '';
+            document.getElementById('sampleName').textContent = '';
+        }
+
+        // Product Form Submit
+        document.getElementById('productForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const productId = document.getElementById('productId').value;
+            const formData = new FormData();
+            formData.append('title', document.getElementById('productName').value);
+            formData.append('categoryId', document.getElementById('productCategory').value);
+            formData.append('price', document.getElementById('productPrice').value);
+            formData.append('description', document.getElementById('productDescription').value);
+            
+            const pdfInput = document.getElementById('productFile');
+            if (pdfInput.files[0]) {
+                formData.append('pdf', pdfInput.files[0]);
+            }
+
+            const thumbnailInput = document.getElementById('thumbnailFile');
+            if (thumbnailInput.files[0]) {
+                formData.append('thumbnail', thumbnailInput.files[0]);
+            }
+
+            const sampleInput = document.getElementById('sampleFile');
+            if (sampleInput.files[0]) {
+                formData.append('sample', sampleInput.files[0]);
+            }
+
+            try {
+                const url = productId ? `${API_URL}/products/${productId}` : `${API_URL}/products`;
+                const method = productId ? 'PUT' : 'POST';
+
+                const response = await fetch(url, {
+                    method,
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    alert(productId ? '✅ Product updated successfully!' : '✅ Product created successfully!');
+                    closeProductModal();
+                    if (currentView === 'products') {
+                        loadProducts();
+                    }
+                    loadStats();
+                } else {
+                    alert('❌ Error: ' + (data.error || data.details || 'Failed to save product'));
+                }
+            } catch (error) {
+                alert('❌ Network error: ' + error.message);
+            }
+        });
+
+        // Delete Product
+        async function deleteProduct(productId) {
+            if (!confirm('Are you sure you want to delete this product?')) return;
+
+            try {
+                const response = await fetch(`${API_URL}/products/${productId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    alert('✅ Product deleted successfully!');
+                    loadProducts();
+                    loadStats();
+                } else {
+                    alert('❌ Error: ' + (data.error || 'Failed to delete product'));
+                }
+            } catch (error) {
+                alert('❌ Network error: ' + error.message);
+            }
+        }
+
+        // Search functionality
+        document.getElementById('productSearch')?.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#productsList tr');
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+
+        // View User Details
+        function viewUserDetails(userId) {
+            alert('User details view coming soon. User ID: ' + userId);
+            // TODO: Implement user details modal with order history
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target === modal) {
+                closeProductModal();
+            }
+        }
+    </script>
+</body>
+</html>
